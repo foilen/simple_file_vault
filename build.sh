@@ -12,5 +12,8 @@ else
     export VERSION=$1
 fi
 
-# Build
-./gradlew clean bootBuildImage -PappVersion=$VERSION --stacktrace
+# Build the native executable locally (GraalVM native-image) and package it in a Docker image.
+# Note: bootBuildImage (Cloud Native Buildpacks) is not used because the lifecycle creator
+# hangs on this host during its "Ensuring privileges" step.
+./gradlew clean nativeCompile -PappVersion=$VERSION --stacktrace
+docker build -t simple_file_vault:$VERSION -f Dockerfile .

@@ -13,7 +13,12 @@ version = project.hasProperty('appVersion') ? project.appVersion : '0.0.1-SNAPSH
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
+        // GraalVM is required for nativeCompile (native-image); auto-provisioned via the foojay resolver
+        vendor = JvmVendorSpec.GRAAL_VM
     }
+}
+graalvmNative {
+    toolchainDetection = true
 }
 
 repositories {
